@@ -367,7 +367,7 @@ p.lead{font-size:clamp(16px,1.8vw,20px);color:var(--mut);max-width:680px}
   <div class="logo" style="justify-content:center;font-size:40px"><img src="grz-icon.svg" alt="GRZ" width="56" height="56" style="display:block;width:56px;height:56px">GRZ</div>
   <p class="lead" style="margin:12px auto 0">Gestão Risco Zero · KeepCoding</p>
   <p class="hero-quote" style="font-size:clamp(26px,4.4vw,46px);margin-top:36px">A melhor reputação da região já é sua.<br><span class="c-brand">Vamos fazer o Google mostrar isso?</span></p>
-  <a class="cta" href="https://pay.keepcoding.ai/p/grz" target="_blank" rel="noopener">Quero começar →</a>
+  <a class="cta" id="cta-fim" href="#s14" target="_blank" rel="noopener">Quero começar →</a>
   <p class="note">Dados medidos pelo GRZ em 27/11/2026.</p>
 </div></section>
 </main>
@@ -403,7 +403,7 @@ function fmt(v){return v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d
 function up(){var c=[].slice.call(T.querySelectorAll('input:checked'));[].forEach.call(T.querySelectorAll('.tag'),function(l){l.classList.toggle('on',l.querySelector('input').checked)});
 var n=c.length,t=n*P;document.getElementById('total').textContent=fmt(t);document.getElementById('qtd').textContent=n+(n==1?' item selecionado':' itens selecionados');
 var msg='Olá! Sou da Oficina Monobloco e quero começar com: '+c.map(function(x){return x.value}).join(', ')+'. Total: R$ '+fmt(t)+'/mês.';
-var a=document.getElementById('cta-plano');a.href='https://wa.me/'+Z+'?text='+encodeURIComponent(msg);a.style.opacity=n?1:.5;a.style.pointerEvents=n?'auto':'none'}
+var a=document.getElementById('cta-plano');a.href='https://wa.me/'+Z+'?text='+encodeURIComponent(msg);var f=document.getElementById('cta-fim');if(f){f.href=a.href;f.textContent=n?'Quero começar · R$ '+fmt(t)+'/mês →':'Escolha o seu plano ↑';if(!n)f.href='#s14';}a.style.opacity=n?1:.5;a.style.pointerEvents=n?'auto':'none'}
 T.addEventListener('change',up);up()})();</script>
 
 </body>
